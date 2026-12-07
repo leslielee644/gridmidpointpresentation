@@ -231,7 +231,22 @@ p{font-size:32px;line-height:1.38;color:var(--ink-2);letter-spacing:-.01em;text-
 .sc.end img{width:130px;height:130px;border-radius:34px}
 .sc.end .w1{font-size:110px;font-weight:500;letter-spacing:-.05em;margin-top:24px}
 .sc.end .tg{font-size:34px;color:var(--ink-2);margin-top:10px}
-#s-film.playing #filmPlay{opacity:0;pointer-events:none}
+#s-film.started #filmPlay{opacity:0;pointer-events:none}
+.fctl{position:absolute;left:120px;right:120px;bottom:36px;display:flex;align-items:center;gap:22px;padding:12px 26px 12px 12px;border-radius:999px;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:var(--shadow);opacity:0;transform:translateY(12px);transition:opacity .3s var(--ease),transform .3s var(--ease);pointer-events:none;z-index:6}
+#s-film.started:not(.playing) .fctl{opacity:1;transform:none;pointer-events:auto}
+#fcPlay{width:52px;height:52px;flex:none;border-radius:50%;border:0;background:var(--ink);color:#fff;display:grid;place-items:center;cursor:pointer}
+#fcPlay svg{width:20px;height:20px}
+.fctl .tm{font-family:var(--mono);font-size:18px;color:var(--ink-2);min-width:128px;font-variant-numeric:tabular-nums}
+.fcBar{position:relative;flex:1;height:34px;cursor:pointer;touch-action:none;outline:none}
+.fcBar .trk,#fcFill{position:absolute;left:0;top:14px;height:6px;border-radius:6px}
+.fcBar .trk{right:0;background:var(--line)}
+#fcFill{background:var(--blue)}
+#fcMarks i{position:absolute;top:14px;width:3px;height:6px;margin-left:-1.5px;background:#fff}
+#fcKnob{position:absolute;top:8px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 5px rgba(21,82,208,.16);transition:transform .15s}
+.fcBar:hover #fcKnob,.fcBar.drag #fcKnob{transform:scale(1.2)}
+.fcTip{position:absolute;bottom:40px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:17px;line-height:1.3;padding:8px 14px;border-radius:12px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+.fcTip b{font-family:var(--mono);font-weight:500;margin-right:8px}
+.fcBar:hover .fcTip,.fcBar.drag .fcTip{opacity:1}
 /* live + new */
 .track{background:#fff;border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:0 14px 40px rgba(11,42,91,.06)}
 .vid{background:#f4f5f8;border-bottom:1px solid var(--line);height:360px;overflow:hidden}
@@ -469,7 +484,7 @@ p{font-size:32px;line-height:1.38;color:var(--ink-2);letter-spacing:-.01em;text-
   <div class="abs feat" style="left:120px;right:120px;top:320px">
     <div class="ft r" style="--d:.2s"><div class="shotmini"><img src="assets/chat-prep.jpg" alt="Plan"></div><h3>Prep brief</h3><div class="io2"><span>Your goal</span><i>→</i><b>An opener and questions to adapt</b></div></div>
     <div class="ft r" style="--d:.32s"><div class="shotmini"><img src="assets/chat-notes.jpg" alt="Notes"></div><h3>Capture</h3><div class="io2"><span>Your notes</span><i>→</i><b>Takeaways, and who promised what</b></div></div>
-    <div class="ft r" style="--d:.44s"><div class="shotmini"><img src="assets/voice-last.jpg" alt="Rehearse"></div><h3>Practice debrief</h3><div class="io2"><span>What you said</span><i>→</i><b>What your opener did, out loud or typed</b></div></div>
+    <div class="ft r" style="--d:.44s"><div class="shotmini"><img src="assets/voice-last.jpg" alt="Rehearse"></div><h3>Practice debrief</h3><div class="io2"><span>What you said</span><i>→</i><b>A rules-based score, and next steps for Home</b></div></div>
     <div class="ft r" style="--d:.56s"><div class="shotmini"><img src="assets/home.jpg" alt="Home"></div><h3>Home · Next up</h3><div class="io2"><span>Timing, promises</span><i>→</i><b>One next action, and why now</b></div></div>
   </div>
   <div class="pg">08</div>
@@ -530,31 +545,36 @@ p{font-size:32px;line-height:1.38;color:var(--ink-2);letter-spacing:-.01em;text-
 <section class="slide" id="s-film" style="--sb:#fff">
   <div class="film" id="film">
     <div class="sc intro" data-in="0" data-out="4.5"><div class="ft0">Introducing</div><div class="lockup"><img src="assets/grid-icon.svg" alt=""><span>Grid AI</span></div></div>
-    <div class="sc dev" data-in="4.5" data-out="11"><div class="cap">Start with your resume.</div><div class="frame"><video muted playsinline preload="auto" src="assets/new.webm" data-t="10"></video></div></div>
-    <div class="sc dev" data-in="11" data-out="17.5"><div class="cap">Bring in <span class="blue">your people.</span></div><div class="frame"><video muted playsinline preload="auto" src="assets/new.webm" data-t="26"></video></div></div>
-    <div class="sc dev" data-in="17.5" data-out="24"><div class="cap">Plan what you’ll ask.</div><div class="frame"><img src="assets/chat-prep.jpg" alt=""></div></div>
-    <div class="sc dev" data-in="24" data-out="30.5"><div class="cap">Capture <span class="blue">what mattered.</span></div><div class="frame"><img src="assets/chat-notes.jpg" alt=""></div></div>
-    <div class="sc dev" data-in="30.5" data-out="36"><div class="cap">Follow through.</div><div class="frame"><video muted playsinline preload="auto" src="assets/existing.webm" data-t="17.6"></video></div></div>
-    <div class="sc dev" data-in="36" data-out="40.5"><div class="cap">Grow with <span class="blue">every conversation.</span></div><div class="frame"><img src="assets/skills.jpg" alt=""></div></div>
-    <div class="sc prac" data-in="40.5" data-out="57.4">
+    <div class="sc dev" data-in="4.5" data-out="15.2"><div class="cap">Bring in <span class="blue">the people you know.</span></div><div class="frame"><video muted playsinline preload="auto" src="assets/film-s1.webm" data-t="0" data-rate="1.36"></video></div></div>
+    <div class="sc dev" data-in="15.2" data-out="19.4"><div class="cap">We’ll walk you <span class="blue">through Grid.</span></div><div class="frame"><video muted playsinline preload="auto" src="assets/film-s2.webm" data-t="0" data-rate="1.6"></video></div></div>
+    <div class="sc dev" data-in="19.4" data-out="25.2"><div class="cap">Plan what you’ll ask.</div><div class="frame"><img src="assets/chat-prep.jpg" alt=""></div></div>
+    <div class="sc dev" data-in="25.2" data-out="31.7"><div class="cap">Capture <span class="blue">what mattered.</span></div><div class="frame"><img src="assets/chat-notes.jpg" alt=""></div></div>
+    <div class="sc dev" data-in="31.7" data-out="37.2"><div class="cap">Follow through.</div><div class="frame"><video muted playsinline preload="auto" src="assets/film-s5.webm" data-t="0"></video></div></div>
+    <div class="sc dev" data-in="37.2" data-out="41.7"><div class="cap">Grow with <span class="blue">every conversation.</span></div><div class="frame"><img src="assets/skills.jpg" alt=""></div></div>
+    <div class="sc prac" data-in="41.7" data-out="58.6">
       <div class="cap">Practise <span class="blue">before it counts.</span></div>
       <div class="room">
         <div class="rbar"><span class="rav">P</span><div><b>Priya Shah</b><span>practice version · UX researcher at Shopify</span></div><span class="rtag">Rehearse</span></div>
         <div class="msgs">
-          <div class="me" data-type-at="43.8" data-type-end="45.2"><span>I have an interview Friday. Where do I start?</span></div>
-          <div class="her" data-voice="1" data-at="45.6"><span class="rav sm">P</span><div><div class="wv"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p><span data-w="0">Oh, </span><span data-w="0.48">congratulations! </span><span data-w="2.32">Lead </span><span data-w="2.56">with </span><span data-w="2.88">one </span><span data-w="3.12">project </span><span data-w="3.68">where </span><span data-w="3.96">your </span><span data-w="4.24">work </span><span data-w="4.48">changed </span><span data-w="4.88">a </span><span data-w="4.96">decision. </span><span data-w="5.92">Which </span><span data-w="6.16">one </span><span data-w="6.32">would </span><span data-w="6.48">you </span><span data-w="6.72">pick? </span></p></div></div>
-          <div class="me" data-type-at="52.9" data-type-end="53.6"><span>My capstone. It changed the booking flow.</span></div>
-          <div class="her" data-voice="2" data-at="53.85"><span class="rav sm">P</span><div><div class="wv"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p><span data-w="0">That’s </span><span data-w="0.313">a </span><span data-w="0.395">great </span><span data-w="0.65">one. </span><span data-w="1.057">Keep </span><span data-w="1.324">it </span><span data-w="1.405">to </span><span data-w="1.486">three </span><span data-w="1.718">minutes, </span><span data-w="2.125">and </span><span data-w="2.322">you’re </span><span data-w="2.485">ready. </span></p></div></div>
+          <div class="me" data-type-at="45" data-type-end="46.4"><span>I have an interview Friday. Where do I start?</span></div>
+          <div class="her" data-voice="1" data-at="46.8"><span class="rav sm">P</span><div><div class="wv"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p><span data-w="0">Oh, </span><span data-w="0.48">congratulations! </span><span data-w="2.32">Lead </span><span data-w="2.56">with </span><span data-w="2.88">one </span><span data-w="3.12">project </span><span data-w="3.68">where </span><span data-w="3.96">your </span><span data-w="4.24">work </span><span data-w="4.48">changed </span><span data-w="4.88">a </span><span data-w="4.96">decision. </span><span data-w="5.92">Which </span><span data-w="6.16">one </span><span data-w="6.32">would </span><span data-w="6.48">you </span><span data-w="6.72">pick? </span></p></div></div>
+          <div class="me" data-type-at="54.1" data-type-end="54.8"><span>My capstone. It changed the booking flow.</span></div>
+          <div class="her" data-voice="2" data-at="55.05"><span class="rav sm">P</span><div><div class="wv"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p><span data-w="0">That’s </span><span data-w="0.313">a </span><span data-w="0.395">great </span><span data-w="0.65">one. </span><span data-w="1.057">Keep </span><span data-w="1.324">it </span><span data-w="1.405">to </span><span data-w="1.486">three </span><span data-w="1.718">minutes, </span><span data-w="2.125">and </span><span data-w="2.322">you’re </span><span data-w="2.485">ready. </span></p></div></div>
         </div>
       </div>
     </div>
-    <div class="sc end" data-in="57.4" data-out="999"><img src="assets/grid-icon.svg" alt=""><div class="w1">Grid AI</div><div class="tg">The connection is just the beginning.</div></div>
+    <div class="sc end" data-in="58.6" data-out="999"><img src="assets/grid-icon.svg" alt=""><div class="w1">Grid AI</div><div class="tg">The connection is just the beginning.</div></div>
   </div>
   <audio id="filmAudio" preload="auto" src="assets/promo64.mp3"></audio>
   <audio id="v1" preload="auto" src="assets/priya-1.mp3"></audio>
   <audio id="v2" preload="auto" src="assets/priya-2.mp3"></audio>
-  <audio class="nar" preload="auto" src="assets/nar-1.mp3" data-at="1.2"></audio><audio class="nar" preload="auto" src="assets/nar-2.mp3" data-at="5.2"></audio><audio class="nar" preload="auto" src="assets/nar-3.mp3" data-at="11.6"></audio><audio class="nar" preload="auto" src="assets/nar-4.mp3" data-at="18.1"></audio><audio class="nar" preload="auto" src="assets/nar-5.mp3" data-at="24.6"></audio><audio class="nar" preload="auto" src="assets/nar-6.mp3" data-at="31.1"></audio><audio class="nar" preload="auto" src="assets/nar-7.mp3" data-at="36.6"></audio><audio class="nar" preload="auto" src="assets/nar-8.mp3" data-at="41.0"></audio><audio class="nar" preload="auto" src="assets/nar-9.mp3" data-at="58.2"></audio>
+  <audio class="nar" preload="auto" src="assets/nar-1.mp3" data-at="1.2"></audio><audio class="nar" preload="auto" src="assets/nar-3.mp3" data-at="5.2"></audio><audio class="nar" preload="auto" src="assets/nar-2.mp3" data-at="15.5"></audio><audio class="nar" preload="auto" src="assets/nar-4.mp3" data-at="19.7"></audio><audio class="nar" preload="auto" src="assets/nar-5.mp3" data-at="25.8"></audio><audio class="nar" preload="auto" src="assets/nar-6.mp3" data-at="32.3"></audio><audio class="nar" preload="auto" src="assets/nar-7.mp3" data-at="37.8"></audio><audio class="nar" preload="auto" src="assets/nar-8.mp3" data-at="42.2"></audio><audio class="nar" preload="auto" src="assets/nar-9.mp3" data-at="59.4"></audio>
   <button class="btn ghost" id="filmPlay" style="position:absolute;right:120px;bottom:60px;font-size:20px;padding:16px 28px">▶ Play film</button>
+  <div class="fctl" id="filmCtl">
+    <button type="button" id="fcPlay" aria-label="Pause film"></button>
+    <span class="tm" id="fcTime">0:00 / 1:04</span>
+    <div class="fcBar" id="fcBar" role="slider" tabindex="0" aria-label="Film position" aria-valuemin="0" aria-valuemax="64" aria-valuenow="0"><div class="trk"></div><div id="fcFill"></div><div id="fcMarks"></div><div id="fcKnob"></div><div class="fcTip" id="fcTip"></div></div>
+  </div>
 </section>
 
 <!-- 10 · LIVE WALKTHROUGH -->
@@ -563,10 +583,10 @@ p{font-size:32px;line-height:1.38;color:var(--ink-2);letter-spacing:-.01em;text-
   <h2 class="abs split" style="left:120px;top:150px;width:1100px">Now, <span class="blue">live.</span></h2>
   <div class="abs r" style="--d:.3s;left:1180px;top:170px;display:flex;gap:16px"><button class="btn primary" id="goLive">Open Grid live →</button><a class="btn ghost" href="https://thegrid-ai.vercel.app/" target="_blank" rel="noopener">New tab</a></div>
   <div class="abs" style="left:120px;right:120px;top:330px;display:grid;grid-template-columns:1fr 1fr;gap:32px">
-    <div class="track r" style="--d:.35s"><div class="vid"><video muted playsinline loop preload="auto" src="assets/new.webm" data-from="8" data-to="34"></video></div>
-      <div class="tk"><span class="tag">New user · Sam</span><ol><li>Sign in with LinkedIn</li><li>Upload a resume → first steps</li><li><b>Connect LinkedIn (MCP)</b> → pick 3 people</li><li>Plan a chat with Maya</li></ol></div></div>
-    <div class="track r" style="--d:.5s"><div class="vid"><video muted playsinline loop preload="auto" src="assets/existing.webm" data-from="0" data-to="22"></video></div>
-      <div class="tk"><span class="tag ai">Existing user · sample workspace</span><ol><li>Home: Next up, and why now</li><li>Notes → promises pulled out</li><li>Follow-up draft from the note</li><li><b>Rehearse out loud</b> with a voice partner</li></ol></div></div>
+    <div class="track r" style="--d:.35s"><div class="vid"><video muted playsinline loop preload="auto" src="assets/new.webm" data-from="0" data-to="44"></video></div>
+      <div class="tk"><span class="tag">New user · Sam</span><ol><li>Create an account with LinkedIn</li><li>Upload a resume → first steps</li><li><b>LinkedIn connector (MCP)</b> → pick 3 people</li><li>Plan a chat with Maya</li></ol></div></div>
+    <div class="track r" style="--d:.5s"><div class="vid"><video muted playsinline loop preload="auto" src="assets/existing.webm" data-from="0" data-to="22.8"></video></div>
+      <div class="tk"><span class="tag ai">Existing user · sample workspace</span><ol><li>Home: Next up, and why now</li><li>Notes → promises pulled out</li><li>Follow-up draft from the note</li><li><b>Rehearse out loud</b>, then a score and next steps</li></ol></div></div>
   </div>
   <div class="abs label r" style="--d:.7s;left:124px;top:1000px">thegrid-ai.vercel.app · built-in sample AI · Esc to come back</div>
   <div class="pg">13</div>
@@ -577,13 +597,13 @@ p{font-size:32px;line-height:1.38;color:var(--ink-2);letter-spacing:-.01em;text-
   <div class="top label r"><b>04</b> · What’s new, and what Grid does</div>
   <h2 class="abs split" style="left:120px;top:140px;width:1680px">What’s new, and <span class="blue">what Grid does.</span></h2>
   <div class="abs car r" style="--d:.25s;left:120px;right:120px;top:300px" data-n="7">
-      <div class="ci" data-k="0"><div class="cm"><video muted playsinline preload="auto" src="assets/new.webm" data-a="25.8" data-b="34.5"></video></div><div class="ct"><div class="cn">01 <span>/ 07</span></div><span class="tag">New · Onboarding</span><h3>LinkedIn, through MCP</h3><p>New users bring in the people they already know. Grid reads names and headlines only, they pick who to add, and nothing is posted. Or they upload the LinkedIn export.</p></div></div>
-      <div class="ci" data-k="1"><div class="cm"><video muted playsinline preload="auto" src="assets/voice.webm" data-a="9" data-b="20.5"></video></div><div class="ct"><div class="cn">02 <span>/ 07</span></div><span class="tag ai">New · Practice</span><h3>Voice rehearsal that listens</h3><p>Rehearse out loud. The practice partner answers what you actually said, in a natural ElevenLabs voice, and the debrief ends with next steps.</p></div></div>
-      <div class="ci" data-k="2"><div class="cm"><video muted playsinline preload="auto" src="assets/new.webm" data-a="8" data-b="24"></video></div><div class="ct"><div class="cn">03 <span>/ 07</span></div><span class="tag">New · First run</span><h3>Resume in, first plan out</h3><p>Sign in with LinkedIn or Google. Grid reads a resume into a starting plan, then a walk-through sits next to each step while the rest of the page blurs.</p></div></div>
+      <div class="ci" data-k="0"><div class="cm"><video muted playsinline preload="auto" src="assets/car-linkedin.webm" data-a="0" data-b="9.9"></video></div><div class="ct"><div class="cn">01 <span>/ 07</span></div><span class="tag">New · Onboarding</span><h3>LinkedIn, through a real MCP connector</h3><p>Grid’s own LinkedIn MCP server reads your sign-in and the Connections export you choose, saved to your account. You pick who to add, nothing is posted, and Claude can read it with your token.</p></div></div>
+      <div class="ci" data-k="1"><div class="cm"><video muted playsinline preload="auto" src="assets/car-voice.webm" data-a="0" data-b="14"></video></div><div class="ct"><div class="cn">02 <span>/ 07</span></div><span class="tag ai">New · Practice</span><h3>Voice rehearsal that listens</h3><p>Rehearse out loud with a partner that knows your goal and who you’re meeting. Misheard words (“park designer”) are caught and fixed only if you accept. The debrief scores your answers and adds next steps to Home.</p></div></div>
+      <div class="ci" data-k="2"><div class="cm"><video muted playsinline preload="auto" src="assets/car-firstrun.webm" data-a="0" data-b="24.9"></video></div><div class="ct"><div class="cn">03 <span>/ 07</span></div><span class="tag">New · First run</span><h3>Resume in, first plan out</h3><p>Create an account with LinkedIn or Google. Grid reads a resume into a starting plan, then a walk-through sits next to each step while the rest of the page blurs. Returning users go straight to Home.</p></div></div>
       <div class="ci" data-k="3"><div class="cm"><img src="assets/chat-prep.jpg" alt=""></div><div class="ct"><div class="cn">04 <span>/ 07</span></div><span class="tag neutral">Before the chat</span><h3>Prep brief</h3><p>Your goal in; an opener and questions to adapt out. Said the way a student would say them, never sent for you.</p></div></div>
-      <div class="ci" data-k="4"><div class="cm"><video muted playsinline preload="auto" src="assets/existing.webm" data-a="12.5" data-b="17.7"></video></div><div class="ct"><div class="cn">05 <span>/ 07</span></div><span class="tag neutral">After the chat</span><h3>Capture</h3><p>Messy notes in; takeaways and who promised what out. Nothing is recorded during the conversation.</p></div></div>
-      <div class="ci" data-k="5"><div class="cm"><video muted playsinline preload="auto" src="assets/existing.webm" data-a="17.7" data-b="22.5"></video></div><div class="ct"><div class="cn">06 <span>/ 07</span></div><span class="tag neutral">Follow through</span><h3>Follow-up draft</h3><p>A draft built from your own note, with the source shown. You edit it and you send it.</p></div></div>
-      <div class="ci" data-k="6"><div class="cm"><video muted playsinline preload="auto" src="assets/existing.webm" data-a="2.5" data-b="9.2"></video></div><div class="ct"><div class="cn">07 <span>/ 07</span></div><span class="tag neutral">Every day</span><h3>Home · Next up</h3><p>One next action, and why now: the promise that is due, the chat that needs prep, or the person to check in with.</p></div></div>
+      <div class="ci" data-k="4"><div class="cm"><video muted playsinline preload="auto" src="assets/car-capture.webm" data-a="0" data-b="4.7"></video></div><div class="ct"><div class="cn">05 <span>/ 07</span></div><span class="tag neutral">After the chat</span><h3>Capture</h3><p>Messy notes in; takeaways and who promised what out. Nothing is recorded during the conversation.</p></div></div>
+      <div class="ci" data-k="5"><div class="cm"><video muted playsinline preload="auto" src="assets/car-follow.webm" data-a="0" data-b="4.8"></video></div><div class="ct"><div class="cn">06 <span>/ 07</span></div><span class="tag neutral">Follow through</span><h3>Follow-up draft</h3><p>A draft built from your own note, with the source shown. You edit it and you send it.</p></div></div>
+      <div class="ci" data-k="6"><div class="cm"><video muted playsinline preload="auto" src="assets/car-home.webm" data-a="0" data-b="7.2"></video></div><div class="ct"><div class="cn">07 <span>/ 07</span></div><span class="tag neutral">Every day</span><h3>Home · Next up</h3><p>One next action, and why now: the promise that is due, the chat that needs prep, or the person to check in with.</p></div></div>
   </div>
   <div class="abs cnav" style="left:120px;right:120px;top:960px"><div class="dots2"><i data-k="0"></i><i data-k="1"></i><i data-k="2"></i><i data-k="3"></i><i data-k="4"></i><i data-k="5"></i><i data-k="6"></i></div><div style="display:flex;gap:12px"><button class="btn ghost" id="carPrev">← Back</button><button class="btn primary" id="carNext">Next →</button></div></div>
   <div class="pg">14</div>
@@ -627,9 +647,9 @@ p{font-size:32px;line-height:1.38;color:var(--ink-2);letter-spacing:-.01em;text-
   <h2 class="abs split" style="left:120px;top:150px;width:1680px">Grid works <span class="blue">where you already are.</span></h2>
   <p class="abs r" style="--d:.25s;left:122px;top:290px;width:1500px">Grid is the memory of your conversations. The connections live in the tools you already use.</p>
   <div class="abs" style="left:120px;right:120px;top:420px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px">
-    <div class="card r" style="--d:.3s;padding:36px 40px"><span class="tag good">Live</span><h3 style="margin-top:20px">LinkedIn</h3><p style="font-size:23px;margin-top:12px">Bring in your connections through MCP, read-only, or upload your export.</p></div>
+    <div class="card r" style="--d:.3s;padding:36px 40px"><span class="tag good">Live</span><h3 style="margin-top:20px">LinkedIn</h3><p style="font-size:23px;margin-top:12px">Sign in with LinkedIn, and bring in your connections through Grid’s LinkedIn MCP connector.</p></div>
     <div class="card r" style="--d:.4s;padding:36px 40px"><span class="tag good">Live</span><h3 style="margin-top:20px">Claude</h3><p style="font-size:23px;margin-top:12px">Grid as an MCP server: ask Claude what you promised Maya, with your own token.</p></div>
-    <div class="card r" style="--d:.5s;padding:36px 40px"><span class="tag good">Live</span><h3 style="margin-top:20px">Google &amp; Microsoft</h3><p style="font-size:23px;margin-top:12px">Sign in with your school or work account.</p></div>
+    <div class="card r" style="--d:.5s;padding:36px 40px"><span class="tag good">Live</span><h3 style="margin-top:20px">Google</h3><p style="font-size:23px;margin-top:12px">Sign in with your school or work Google account. Microsoft is next.</p></div>
     <div class="card r" style="--d:.6s;padding:36px 40px"><span class="tag neutral">Next</span><h3 style="margin-top:20px">Calendar, Slack, Teams</h3><p style="font-size:23px;margin-top:12px">Prep appears before the meeting, and capture right after it.</p></div>
   </div>
   <div class="pg">17</div>
@@ -684,6 +704,33 @@ p{font-size:32px;line-height:1.38;color:var(--ink-2);letter-spacing:-.01em;text-
   <div class="abs r" style="--d:.5s;left:1360px;top:260px;width:440px;text-align:center"><div class="qr"><img src="assets/qr.svg" alt="QR code for thegrid-ai.vercel.app"></div><div class="label" style="margin-top:24px">thegrid-ai.vercel.app</div><div style="font-size:22px;color:var(--ink-2);margin-top:10px">Sign in with LinkedIn or Google</div></div>
 </section>
 
+<!-- AFTER THE FINAL DEMO -->
+<section class="slide" id="s-after" style="--sb:#fff">
+  <div class="top label r"><b>After the final demo</b> · What we changed</div>
+  <h2 class="abs split" style="left:120px;top:140px;width:1680px">After the final demo, <span class="blue">from your feedback.</span></h2>
+  <div class="abs feat" style="left:120px;right:120px;top:300px">
+    <div class="ft r" style="--d:.2s"><div class="shotmini"><img src="assets/signup.jpg" alt="Create your account with LinkedIn or Google"></div><span class="tag good" style="align-self:flex-start">Live</span><h3>Real sign-in</h3><div class="io2"><b>LinkedIn and Google, for real.</b><span>An existing email is told to log in, not make a second account. New accounts always get onboarding and the walk-through.</span></div></div>
+    <div class="ft r" style="--d:.32s"><div class="shotmini"><img src="assets/connectors.jpg" alt="Settings, Connectors: LinkedIn MCP connector"></div><span class="tag good" style="align-self:flex-start">Live</span><h3>LinkedIn MCP connector</h3><div class="io2"><b>A working MCP server, not a mock-up.</b><span>Four tools over your sign-in and your Connections export, saved to your account. Claude can use it too.</span></div></div>
+    <div class="ft r" style="--d:.44s"><div class="shotmini"><img src="assets/fix.jpg" alt="Did you mean product designer?" style="object-position:center"></div><span class="tag ai" style="align-self:flex-start">Practice</span><h3>It listens better</h3><div class="io2"><b>A partner that knows your context.</b><span>It waits for you to finish a thought, catches “park designer” for “product designer”, and only fixes it if you say yes.</span></div></div>
+    <div class="ft r" style="--d:.56s"><div class="shotmini"><img src="assets/score.jpg" alt="Your score, 83 out of 100"></div><span class="tag ai" style="align-self:flex-start">Practice</span><h3>Score and next steps</h3><div class="io2"><b>Five criteria, scored by rules.</b><span>Professional, on topic, thorough, structured, engaged. Next steps go to My actions on Home in one tap.</span></div></div>
+  </div>
+  <p class="abs r" style="--d:.7s;left:122px;top:950px;width:1680px;font-size:22px;color:var(--ink-2)">Also: interview prep follows a script but adapts to what you say · Claude Haiku through the Vercel AI Gateway · ElevenLabs voices · a softer purple AI surface and clearer buttons.</p>
+  <div class="pg">20</div>
+</section>
+
+<section class="slide" id="s-after2" style="--sb:#fff">
+  <div class="top label r"><b>After the final demo</b> · Demo, plans and polish</div>
+  <h2 class="abs split" style="left:120px;top:140px;width:1680px">Try it, then <span class="blue">pick a plan.</span></h2>
+  <div class="abs feat" style="left:120px;right:120px;top:300px">
+    <div class="ft r" style="--d:.2s"><div class="shotmini"><img src="assets/demo-form.jpg" alt="Your demo is ready: Open the demo, Talk to our team"></div><span class="tag good" style="align-self:flex-start">Live</span><h3>Try our demo today</h3><div class="io2">Enter an email and Grid sends a demo link with a way to talk to our team. Or open the demo right away.</div></div>
+    <div class="ft r" style="--d:.32s"><div class="shotmini"><img src="assets/demo-skills.jpg" alt="Learn, Skills: Mentor level reached"></div><span class="tag good" style="align-self:flex-start">Demo</span><h3>A lived-in Pro account</h3><div class="io2">Alex, two months in: 16 people, 12 scored practice sessions, introductions that worked, Mentor level.</div></div>
+    <div class="ft r" style="--d:.44s"><div class="shotmini"><img src="assets/plans.jpg" alt="Settings, Plan: Starter and Pro, current plan marked"></div><span class="tag ai" style="align-self:flex-start">Plans</span><h3>Starter and Pro</h3><div class="io2">Starter is free: 3 prep cycles a month, 5 people. Pro is $9 a month or $79 a year: unlimited, full memory, coaching.</div></div>
+    <div class="ft r" style="--d:.56s"><div class="shotmini"><img src="assets/landing-new.jpg" alt="The landing page: Try our demo today and Start free"></div><span class="tag ai" style="align-self:flex-start">Site</span><h3>A calmer landing page</h3><div class="io2">White page, flat illustrations, blue path cards, a softer hero. No dividers, no purple glow.</div></div>
+  </div>
+  <p class="abs r" style="--d:.7s;left:122px;top:950px;width:1680px;font-size:22px;color:var(--ink-2)">Also: a results screen after every practice · the film now shows LinkedIn sign-in and picking connections, with play, pause and scrubbing · Settings shows your current plan everywhere · contact is grid.ai.toronto@gmail.com.</p>
+  <div class="pg">21</div>
+</section>
+
 <!-- 20 · APPENDIX -->
 <section class="slide" style="--sb:#fff">
   <div class="top label r"><b>Appendix</b> · For Q&amp;A</div>
@@ -727,12 +774,13 @@ function go(d){const s=slides[cur],fs=frags(s);
   if(cur+d>=0&&cur+d<slides.length)show(cur+d,d<0)}
 document.addEventListener('keydown',e=>{
   if($('#live').classList.contains('on')){if(e.key==='Escape')closeLive();return}
+  if((e.key==='k'||e.key==='K')&&slides[cur].id==='s-film'){e.preventDefault();filmOn?filmPause():filmResume();return}
   if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();go(1)}
   else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(-1)}
   else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);
   else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
   hide()});
-$('#viewport').addEventListener('click',e=>{if(e.target.closest('a,button'))return;go(e.clientX>innerWidth/2?1:-1);hide()});
+$('#viewport').addEventListener('click',e=>{if(e.target.closest('a,button'))return;if(slides[cur].id==='s-film'&&$('#s-film').classList.contains('started')){filmOn?filmPause():filmResume();return}go(e.clientX>innerWidth/2?1:-1);hide()});
 let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
 addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>60)go(d<0?1:-1);x0=null});
 function hide(){$('#hint').classList.add('gone')}setTimeout(hide,6000);
@@ -754,25 +802,68 @@ $$('.dots').forEach(d=>{const p=+d.dataset.pass,x=+d.dataset.fail;for(let k=0;k<
 function clips(s,on){$$('video[data-from]',s).forEach(v=>{if(!on){v.pause();return}const a=+v.dataset.from,b=+v.dataset.to;v.playbackRate=1.15;
   const go=()=>{v.currentTime=a;v.play().catch(()=>{})};v.ontimeupdate=()=>{if(v.currentTime>=b)v.currentTime=a};if(v.readyState>0)go();else v.onloadedmetadata=go})}
 // the film: narrator over music, music dips under speech and under the practice session
-let filmT=null;
-const FILM_END=63.6;
+// The film runs on one clock (filmT, in seconds). Everything (scenes, clips, narration, voices,
+// typing, music) is placed from that clock, so it can pause, resume and jump to any moment.
+let filmRaf=null,filmT=0,filmOn=false,filmT0=0,filmVol=1;
+const FILM_END=64.8;
+const filmVoices=()=>[...$$('#s-film audio')].filter(x=>x.id!=='filmAudio');
+$$('#film .me').forEach(m=>{const sp=$('span',m);m.dataset.full=m.dataset.full||sp.textContent;sp.textContent=''});
+$$('#film .her').forEach(h=>{const au=$('#v'+h.dataset.voice);au.onended=()=>h.classList.remove('talk')});
 function filmReset(){$$('#film .sc').forEach(x=>x.classList.remove('on'));$$('#film video').forEach(v=>v.pause());
-  $$('#film .msgs > *').forEach(m=>{m.classList.remove('on','talk');if(m.classList.contains('me')){const sp=$('span',m);m.dataset.full=m.dataset.full||sp.textContent;sp.textContent=''}});
-  $$('#film .her p span').forEach(w=>w.classList.remove('said'));$$('#s-film audio').forEach(a=>{if(a.id!=='filmAudio'){a.pause();a.currentTime=0}})}
-function filmStop(){cancelAnimationFrame(filmT);const a=$('#filmAudio');a.pause();a.currentTime=0;filmReset();$('#s-film').classList.remove('playing')}
-function filmPlay(){filmStop();const a=$('#filmAudio');a.volume=1;a.play().catch(()=>{});$('#s-film').classList.add('playing');const t0=performance.now();const said={};let vol=1;
-  const talking=()=>[...$$('#s-film audio')].some(x=>x.id!=='filmAudio'&&!x.paused&&!x.ended);
-  const tick=now=>{const t=(now-t0)/1000;
-    $$('#film .sc').forEach(sc=>{const on=t>=+sc.dataset.in&&t<+sc.dataset.out;if(on&&!sc.classList.contains('on')){sc.classList.add('on');const v=$('video',sc);if(v){v.currentTime=+v.dataset.t;v.playbackRate=1;v.play().catch(()=>{})}}else if(!on&&sc.classList.contains('on')){sc.classList.remove('on');const v=$('video',sc);if(v)setTimeout(()=>v.pause(),800)}});
-    $$('#s-film audio.nar').forEach((n,k)=>{if(t>=+n.dataset.at&&!said['n'+k]){said['n'+k]=1;n.volume=1;n.play().catch(()=>{})}});
-    $$('#film .me').forEach(m=>{const s0=+m.dataset.typeAt,s1=+m.dataset.typeEnd;if(t>=s0-.35)m.classList.add('on');if(t>=s0){const full=m.dataset.full,n=Math.min(full.length,Math.round(full.length*(t-s0)/(s1-s0)));$('span',m).textContent=full.slice(0,n)}});
-    $$('#film .her').forEach(h=>{const at=+h.dataset.at,k=h.dataset.voice,au=$('#v'+k);if(t>=at&&!said[k]){said[k]=1;h.classList.add('on','talk');au.currentTime=0;au.volume=1;au.play().catch(()=>{});au.onended=()=>h.classList.remove('talk')}
-      if(said[k]){const vt=au.currentTime;$$('p span',h).forEach(w=>{if(+w.dataset.w<=vt+.05||au.ended)w.classList.add('said')})}});
-    // music level: full between lines, lower under the narrator, quiet under the practice session, fade at the end
-    let target=talking()?.32:1;if(t>=40.3&&t<57.2)target=.12;if(t>62.4)target=0;
-    vol+=(target-vol)*(target<vol?.12:.05);a.volume=Math.max(0,Math.min(1,vol));
-    if(t<FILM_END)filmT=requestAnimationFrame(tick);else{a.pause();$('#s-film').classList.remove('playing')}};
-  filmT=requestAnimationFrame(tick)}
+  $$('#film .msgs > *').forEach(m=>{m.classList.remove('on','talk');delete m.dataset.done;if(m.classList.contains('me'))$('span',m).textContent=''});
+  $$('#film .her p span').forEach(w=>w.classList.remove('said'));filmVoices().forEach(a=>{a.pause();a.currentTime=0;delete a.dataset.done})}
+// Put every part of the film where it belongs at time t. seek=true moves media to match; otherwise only start what is due.
+function filmMedia(t,seek){
+  const mus=$('#filmAudio');if(seek)try{mus.currentTime=t}catch(e){}
+  if(filmOn&&t<FILM_END){if(mus.paused)mus.play().catch(()=>{})}else mus.pause();
+  $$('#film .sc').forEach(sc=>{const i=+sc.dataset.in,o=+sc.dataset.out,on=t>=i&&t<o,v=$('video',sc);
+    if(on){const fresh=!sc.classList.contains('on');sc.classList.add('on');
+      if(v&&(fresh||seek)){const r=+(v.dataset.rate||1);v.playbackRate=r;try{v.currentTime=Math.max(0,+v.dataset.t+(t-i)*r)}catch(e){}filmOn?v.play().catch(()=>{}):v.pause()}}
+    else if(sc.classList.contains('on')){sc.classList.remove('on');if(v)setTimeout(()=>{if(!sc.classList.contains('on'))v.pause()},800)}});
+  $$('#s-film audio.nar').forEach(n=>{const at=+n.dataset.at,d=n.duration||6,inside=t>=at&&t<at+d;
+    if(seek){n.pause();if(inside){n.currentTime=t-at;n.volume=1;if(filmOn)n.play().catch(()=>{})}n.dataset.done=t>=at?'1':''}
+    else if(t>=at&&!n.dataset.done){n.dataset.done='1';n.currentTime=0;n.volume=1;if(filmOn)n.play().catch(()=>{})}});
+  $$('#film .her').forEach(h=>{const at=+h.dataset.at,au=$('#v'+h.dataset.voice),d=au.duration||8,inside=t>=at&&t<at+d;
+    if(seek){au.pause();h.classList.toggle('on',t>=at);h.classList.toggle('talk',inside);if(inside){au.currentTime=t-at;au.volume=1;if(filmOn)au.play().catch(()=>{})}h.dataset.done=t>=at?'1':''}
+    else if(t>=at&&!h.dataset.done){h.dataset.done='1';h.classList.add('on','talk');au.currentTime=0;au.volume=1;if(filmOn)au.play().catch(()=>{})}
+    const vt=t>=at?Math.min(t-at,d):-1;$$('p span',h).forEach(w=>w.classList.toggle('said',vt>=0&&+w.dataset.w<=vt+.05))});
+  $$('#film .me').forEach(m=>{const s0=+m.dataset.typeAt,s1=+m.dataset.typeEnd,full=m.dataset.full;m.classList.toggle('on',t>=s0-.35);
+    const n=t<s0?0:Math.min(full.length,Math.round(full.length*(t-s0)/(s1-s0)));$('span',m).textContent=full.slice(0,n)})}
+function filmTick(now){filmT=(now-filmT0)/1000;if(filmT>=FILM_END){filmT=FILM_END;filmPause();return}
+  filmMedia(filmT,false);
+  // music level: full between lines, lower under the narrator, quiet under the practice session, fade at the end
+  const talking=filmVoices().some(x=>!x.paused&&!x.ended);let target=talking?.32:1;if(filmT>=41.5&&filmT<58.4)target=.12;if(filmT>63.6)target=0;
+  filmVol+=(target-filmVol)*(target<filmVol?.12:.05);$('#filmAudio').volume=Math.max(0,Math.min(1,filmVol));
+  filmUI();filmRaf=requestAnimationFrame(filmTick)}
+function filmResume(){if(filmT>=FILM_END)filmT=0;filmOn=true;$('#s-film').classList.add('playing','started');filmT0=performance.now()-filmT*1000;
+  filmVol=(filmT>=41.5&&filmT<58.4)?.12:1;$('#filmAudio').volume=filmVol;filmMedia(filmT,true);cancelAnimationFrame(filmRaf);filmRaf=requestAnimationFrame(filmTick);filmUI()}
+function filmPause(){filmOn=false;cancelAnimationFrame(filmRaf);$('#s-film').classList.remove('playing');$('#filmAudio').pause();filmVoices().forEach(a=>a.pause());$$('#film video').forEach(v=>v.pause());filmUI()}
+function filmSeek(t){filmT=Math.max(0,Math.min(FILM_END-.05,t));filmT0=performance.now()-filmT*1000;$('#s-film').classList.add('started');filmMedia(filmT,true);filmUI()}
+function filmStop(){filmPause();filmT=0;$('#s-film').classList.remove('started');try{$('#filmAudio').currentTime=0}catch(e){}filmReset();filmUI()}
+function filmPlay(){filmStop();filmResume()}
+// controls: show on mouse move, scrub the timeline, pause and play
+const fmtT=x=>{x=Math.max(0,Math.floor(x));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
+const ICON_PLAY='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>';
+const ICON_PAUSE='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.5"/><rect x="14" y="4" width="5" height="16" rx="1.5"/></svg>';
+function filmUI(){const p=Math.min(1,filmT/FILM_END)*100;$('#fcFill').style.width=p+'%';$('#fcKnob').style.left=p+'%';
+  $('#fcTime').textContent=fmtT(filmT)+' / '+fmtT(FILM_END);$('#fcBar').setAttribute('aria-valuenow',Math.round(filmT));
+  $('#fcPlay').innerHTML=filmOn?ICON_PAUSE:ICON_PLAY;$('#fcPlay').setAttribute('aria-label',filmOn?'Pause film':'Play film')}
+const sceneAt=t=>{const sc=$$('#film .sc').find(x=>t>=+x.dataset.in&&t<+x.dataset.out);if(!sc)return'';const c=$('.cap',sc);return c?c.textContent.trim():sc.classList.contains('intro')?'Introducing Grid AI':'Grid AI'};
+$$('#film .sc').forEach(sc=>{const i=+sc.dataset.in;if(i>0&&i<FILM_END){const m=document.createElement('i');m.style.left=(i/FILM_END*100)+'%';$('#fcMarks').appendChild(m)}});
+(()=>{const bar=$('#fcBar'),tip=$('#fcTip'),s=$('#s-film');let wasOn=false;
+  const at=e=>{const r=bar.getBoundingClientRect();return Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*FILM_END};
+  const showTip=e=>{const t=at(e),r=bar.getBoundingClientRect();tip.style.left=((t/FILM_END)*100)+'%';tip.innerHTML='<b>'+fmtT(t)+'</b>'+sceneAt(t)};
+  $('#filmCtl').addEventListener('click',e=>e.stopPropagation());
+  $('#fcPlay').addEventListener('click',e=>{e.stopPropagation();filmOn?filmPause():filmResume()});
+  bar.addEventListener('pointermove',e=>{showTip(e);if(bar.classList.contains('drag'))filmSeek(at(e))});
+  bar.addEventListener('pointerdown',e=>{e.stopPropagation();wasOn=filmOn;if(filmOn)filmPause();bar.classList.add('drag');bar.setPointerCapture(e.pointerId);showTip(e);filmSeek(at(e))});
+  const end=e=>{if(!bar.classList.contains('drag'))return;bar.classList.remove('drag');if(wasOn)filmResume()};
+  bar.addEventListener('pointerup',end);bar.addEventListener('pointercancel',end);
+  bar.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();e.stopPropagation();filmSeek(filmT+(e.key==='ArrowRight'?5:-5));if(filmOn)filmResume()}});
+  filmUI()})();
+// Load film and carousel clips into memory, so jumping around works on any server (some can't serve parts of a file).
+if(location.protocol!=='file:')$$('#film video, #s-car video').forEach(v=>{fetch(v.getAttribute('src')).then(r=>r.ok?r.blob():null).then(b=>{if(!b)return;
+  const t=v.currentTime,playing=!v.paused;v.src=URL.createObjectURL(b);v.addEventListener('loadeddata',()=>{try{v.currentTime=t}catch(e){}if(playing)v.play().catch(()=>{})},{once:true})}).catch(()=>{})});
 // carousel: one item at a time; only the visible one plays
 function carGo(s,k){const c=$('.car',s);if(!c)return;const n=+c.dataset.n;k=Math.max(0,Math.min(n-1,k));c.dataset.i=k;
   $$('.ci',c).forEach((x,j)=>{x.classList.toggle('on',j===k);x.classList.toggle('prev',j<k);const v=$('video',x);if(!v)return;

@@ -129,8 +129,8 @@ a{color:#1552d0}
 <h3>The film</h3>
 <p>A 64-second film introduces the product. It goes through these steps:</p>
 <ol>
-<li>Start with your resume, and Grid turns it into a first plan.</li>
-<li>Bring in your people from LinkedIn, choosing who to add.</li>
+<li>Bring in the people you know: create an account with LinkedIn and sign in on LinkedIn's own page.</li>
+<li>Grid walks you through: a few onboarding questions, then your resume becomes a first plan.</li>
 <li>Plan what you'll ask before a coffee chat.</li>
 <li>Capture what you learned and promised afterwards.</li>
 <li>Follow through with a follow-up drafted in your own words.</li>
@@ -139,9 +139,9 @@ a{color:#1552d0}
 </ol>
 <h3>New user: first run</h3>
 <ol>
-<li>Sam signs in with LinkedIn (or Google). There's no new password, and Grid starts from Sam's name and email.</li>
+<li>Sam creates an account with LinkedIn (or Google) and signs in on LinkedIn's own page. There's no new password. A new account always gets onboarding and the walk-through; if the email already has a Grid account, Grid says to log in instead of making a second one.</li>
 <li>Sam uploads a resume. Grid reads it into a short summary, keeps the summary and never the file, and suggests first steps: who to talk to and why.</li>
-<li>Sam connects LinkedIn. The connector is read-only, Sam picks three people to add, and nothing is posted. Sam can upload LinkedIn's data export instead.</li>
+<li>Sam connects LinkedIn through Grid's own LinkedIn MCP server (four tools, in Settings › Connectors). It reads Sam's sign-in and the Connections export Sam chooses, Sam picks three people to add, and nothing is posted.</li>
 <li>Sam plans a chat with Maya. A guided walk-through sits next to each step while the rest of the page blurs, and the plan gives a goal, an opener and questions to adapt.</li>
 </ol>
 <h3>Existing user: a few weeks in</h3>
@@ -151,7 +151,7 @@ a{color:#1552d0}
 <li><b>The follow-up</b> is drafted from the user's own note, each line shows its source, and the user sends it, not Grid.</li>
 </ul>
 <h3>Voice rehearsal</h3>
-<p>In Learn › Rehearse, the user practises a conversation out loud with Priya, who speaks with an ElevenLabs voice and responds to what the user actually says. For interview prep, Priya moves one topic at a time: the role, a project that changed a decision, company research, stories, and questions to ask. The debrief doesn't grade the conversation. It quotes what the user said and, because the topic was an interview, gives next steps to prepare. The user keeps the ones they'll actually do. Typing works the same way if a microphone isn't available.</p>
+<p>In Learn › Rehearse, the user practises a conversation out loud with Priya, who speaks with an ElevenLabs voice and responds to what the user actually says. For interview prep, Priya moves one topic at a time: the role, a project that changed a decision, company research, stories, and questions to ask. Grid waits for the user to finish a thought, and if it mishears a word ("park designer" for "product designer") it asks <i>Did you mean…?</i> and only changes it if the user agrees. After a short reflection, a results screen shows a rules-based score on five criteria (professional language, staying on topic, thoroughness, structure, engagement) and next steps the user can add to My actions on Home. Typing works the same way if a microphone isn't available.</p>
 
 <h2 id="new"><span class="n">9 · What's new since the midpoint</span>Changes to the product</h2>
 <table>
@@ -182,7 +182,7 @@ a{color:#1552d0}
 <tr><th>Tool</th><th>What it does</th><th>Status</th></tr>
 <tr><td>LinkedIn</td><td>Sign in with LinkedIn; bring in your connections through MCP (read-only) or by uploading your export.</td><td>Live</td></tr>
 <tr><td>Claude</td><td>Grid is an MCP server: ask Claude what you promised Maya, using your own token.</td><td>Live</td></tr>
-<tr><td>Google &amp; Microsoft</td><td>Sign in with your Google, Microsoft, or school or work account.</td><td>Live</td></tr>
+<tr><td>Google</td><td>Sign in with your Google, or school or work Google, account. Microsoft is next.</td><td>Live</td></tr>
 <tr><td>Calendar, Slack, Teams</td><td>Prep shows up before the meeting, and capture right after it.</td><td>Next</td></tr>
 </table>
 
@@ -216,6 +216,9 @@ a{color:#1552d0}
 <div class="fb"><b>"Plan for unplanned, meandering conversations; capture without recording."</b><br>Prep gives a goal and two questions rather than a script, and capture accepts rough notes or a 30-second voice note after the conversation.</div>
 <div class="fb"><b>"Integrate with existing tools rather than being a destination app."</b><br>Added "Grid works where you already are" (section 11) to the deck, and a matching section on the website.</div>
 <div class="fb"><b>"Lead with a LinkedIn connection as sign-in, pulling in the user's data."</b><br>Continue with LinkedIn is now the first sign-in option and is connected for real through Supabase, alongside Google. Connections then come in through the LinkedIn connector or the export.</div>
+
+<div class="fb"><b>After the final demo: further changes.</b><br>Real LinkedIn and Google sign-in with existing-account and new-user handling; a real LinkedIn MCP connector; a practice partner that knows your goal and who you're meeting (Claude Haiku through the Vercel AI Gateway, ElevenLabs voices); "Did you mean…?" corrections the user approves; a results screen with a rules-based score and next steps; a softer purple AI surface and clearer buttons.</div>
+<div class="fb"><b>Try it, then pick a plan.</b><br><i>Try our demo today</i> asks only for an email. Grid sends a demo link and a way to talk to our team (from grid.ai.toronto@gmail.com), and the demo also opens straight away. The demo is a lived-in Pro account: Alex, two months in, with 16 people, 12 scored practice sessions across every scenario, introductions that worked out and the Mentor skill level. Settings now has a <i>Plan</i> page in every account: <b>Starter</b> is free (3 prep and debrief cycles a month, 5 people, prep briefs, follow-up drafts, export), and <b>Pro</b> is $9 a month or $79 a year (unlimited chats and people, full relationship memory, progress coaching, follow-up reminders, JSON and Markdown export). Your current plan is marked, Starter shows what you've used this month, and upgrades and billing go through Stripe. The landing page is calmer: a white page, flat illustrations, blue path cards and a softer hero. The film now shows LinkedIn sign-in, choosing connections and the walk-through, with play, pause and scrubbing.</div>
 
 <h2 id="limits"><span class="n">15 · Limits and next steps</span>What this doesn't show yet</h2>
 <ul>
