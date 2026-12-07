@@ -57,7 +57,7 @@ a{color:#1552d0}
 <p>Students and early-career people get rare, valuable conversations: an interview, twenty minutes with a mentor, a coffee chat with someone doing the job they want. What happens around those conversations is poorly supported. Before, it's hard to know what to ask this specific person. During, taking notes pulls you out of the conversation. Afterwards, the advice and the promises you made fade within a week.</p>
 <p>Grid is a career-conversation companion. You add a person, plan the chat, have the conversation with your phone away, drop in rough notes afterwards, and Grid turns them into takeaways, promises and a follow-up drafted in your own words. Home then brings back the right thing at the right time. A voice practice partner lets you rehearse out loud before a conversation that counts.</p>
 <p>One rule runs through the product: <b>Grid suggests, you decide.</b> It never records a conversation, and it never sends or posts anything for you.</p>
-<p>We evaluated three versions of Grid on the same 38 inputs against a 19-criterion rubric. Passing checks rose from 93 of 133 (V1) to 112 (V2) to 133 (V3). We propose a CAD $1,500 pilot with one university mentorship program of up to 50 students.</p>
+<p>We evaluated three versions of Grid on the same 38 inputs against a 19-criterion rubric. Passing checks rose from 93 of 133 (Grid - Midpoint) to 112 (Post eval) to 133 (Grid - Final). We propose a CAD $1,500 pilot with one university mentorship program of up to 50 students.</p>
 
 <h2 id="problem"><span class="n">2 · The problem</span>The moment after a good conversation</h2>
 <p>Picture a student who finally gets twenty minutes with someone doing the work they want to do. Beforehand, they want a question worth asking, one this person can actually answer. The conversation goes well. They get good advice, and they say they'll do something with it.</p>
@@ -169,12 +169,12 @@ a{color:#1552d0}
 <p>We ran the same 38 inputs through three versions of Grid: 12 prep, 10 capture, 8 practice and 8 Home. A written rubric of 19 pass/fail criteria gave 133 checks per version.</p>
 <table>
 <tr><th>Version</th><th>Checks passed</th><th>Inputs fully passing</th><th>Hard failures</th></tr>
-<tr><td>V1</td><td>93 / 133</td><td>12 / 38</td><td>10</td></tr>
-<tr><td>V2</td><td>112 / 133</td><td>22 / 38</td><td>2</td></tr>
-<tr><td>V3</td><td>133 / 133</td><td>38 / 38</td><td>0</td></tr>
+<tr><td>Grid - Midpoint</td><td>93 / 133</td><td>12 / 38</td><td>10</td></tr>
+<tr><td>Post eval</td><td>112 / 133</td><td>22 / 38</td><td>2</td></tr>
+<tr><td>Grid - Final</td><td>133 / 133</td><td>38 / 38</td><td>0</td></tr>
 </table>
-<p><b>V2's 21 failed checks:</b> 14 were titles or goals pasted into prep questions, 5 were practice notes that didn't explain the opener, and 2 were hard failures. One of those hard failures: V2's Home said "prepare for your chat" after the chat's time had already passed. V3 skips prep in that case and asks whether the chat happened.</p>
-<p><b>Limits.</b> This used Grid's built-in sample AI, and V3 was revised against these same cases. The result shows the fixes worked on this set, not that they generalize. An earlier 338/338 came from a separate suite; the December 2 inputs found problems that suite missed. Next we need fresh inputs, repeated runs with the live model, and real users.</p>
+<p><b>Post eval's 21 failed checks:</b> 14 were titles or goals pasted into prep questions, 5 were practice notes that didn't explain the opener, and 2 were hard failures. One of those hard failures: Post eval's Home said "prepare for your chat" after the chat's time had already passed. Grid - Final skips prep in that case and asks whether the chat happened.</p>
+<p><b>Limits.</b> This used Grid's built-in sample AI, and Grid - Final was revised against these same cases. The result shows the fixes worked on this set, not that they generalize. An earlier 338/338 came from a separate suite; the December 2 inputs found problems that suite missed. Next we need fresh inputs, repeated runs with the live model, and real users.</p>
 
 <h2 id="integ"><span class="n">11 · Integrations</span>Grid works where you already are</h2>
 <p>Grid isn't meant to be one more place you have to go. It's the memory of your conversations, and it connects to the tools you already use.</p>
@@ -223,7 +223,7 @@ a{color:#1552d0}
 <h2 id="limits"><span class="n">15 · Limits and next steps</span>What this doesn't show yet</h2>
 <ul>
 <li><b>Research.</b> Two exploratory interviews framed the problem. The pilot needs to test demand and the North Star with real users.</li>
-<li><b>Evaluation.</b> The 133/133 result is on cases V3 was revised against, using the sample AI. Next: fresh inputs, repeated runs with the live model, and user testing.</li>
+<li><b>Evaluation.</b> The 133/133 result is on cases Grid - Final was revised against, using the sample AI. Next: fresh inputs, repeated runs with the live model, and user testing.</li>
 <li><b>LinkedIn data.</b> In the prototype, the MCP connector returns a fixed set of sample connections so the flow runs end to end without a LinkedIn partner app. The export upload reads a real <code>Connections.csv</code>.</li>
 <li><b>Integrations.</b> Calendar, Slack and Teams are planned, not built.</li>
 </ul>
